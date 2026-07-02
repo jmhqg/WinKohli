@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WinKohli</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2870749477688098" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@nicolo-ribaudo/twemoji@14.1.0/dist/twemoji.min.js" crossorigin="anonymous"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f5f7;
+    --surface: #ffffff;
+    --border: #e0e0e0;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --accent: #e65100;
+    --accent-light: #ff8a50;
+    --green: #00b894;
+    --red: #e74c3c;
+    --orange: #f39c12;
+    --gold: #f1c40f;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  header {
+    text-align: center;
+    padding: 20px 0 12px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  header p {
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 0.85rem;
+  }
+
+  .lang-toggle {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: -8px;
+  }
+
+  .lang-toggle button {
+    padding: 4px 10px;
+    border: 2px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.15s;
+  }
+
+  .lang-toggle button:first-child { border-radius: 8px 0 0 8px; border-right: none; }
+  .lang-toggle button:last-child { border-radius: 0 8px 8px 0; }
+
+  .lang-toggle button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* Score Bar */
+  .score-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+  }
+
+  .score-section { text-align: center; }
+  .score-label { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.5px; }
+  .score-value { font-size: 1.6rem; font-weight: 800; }
+  .score-value.good { color: var(--green); }
+  .score-value.ok { color: var(--orange); }
+  .score-value.bad { color: var(--red); }
+
+  .progress-dots { display: flex; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+  .dot.done { background: var(--green); }
+  .dot.active { background: var(--accent); box-shadow: 0 0 6px var(--accent-light); }
+
+  /* Player Card */
+  .player-card-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .player-card {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 20px 32px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    border: 3px solid var(--green);
+    min-width: 300px;
+    position: relative;
+  }
+
+  .player-card .team-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #fff;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  .player-card .player-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .player-card .player-meta {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 3px;
+  }
+
+  /* Spin Animation */
+  .player-card.spinning .player-name {
+    animation: spinText 0.08s steps(1) infinite;
+  }
+
+  .player-card.revealing {
+    animation: revealBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes revealBounce {
+    0% { transform: scale(0.85); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Feedback Bar */
+  .feedback-bar {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+    animation: fadeSlideIn 0.3s ease;
+  }
+
+  .feedback-bar .fb-choice {
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+  }
+
+  .feedback-bar .fb-optimal {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .feedback-bar .fb-score {
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+
+  .fb-score.good { color: var(--green); }
+  .fb-score.ok { color: var(--orange); }
+  .fb-score.bad { color: var(--red); }
+
+  @keyframes fadeSlideIn {
+    0% { opacity: 0; transform: translateY(-8px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Category Grid */
+  .category-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .cat-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    transition: all 0.15s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+
+  .cat-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(230, 81, 0, 0.15);
+    transform: translateY(-1px);
+  }
+
+  .cat-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .cat-btn .cat-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  /* Results History */
+  .results-history {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .result-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-radius: 10px;
+    font-size: 0.8rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    animation: fadeSlideIn 0.3s ease;
+  }
+
+  .result-row .rr-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .result-row .rr-team-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.55rem;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .result-row .rr-name { font-weight: 600; }
+  .result-row .rr-cat { color: var(--muted); font-size: 0.75rem; }
+  .result-row .rr-score { font-weight: 800; font-size: 0.95rem; }
+  .result-row .rr-score.good { color: var(--green); }
+  .result-row .rr-score.ok { color: var(--orange); }
+  .result-row .rr-score.bad { color: var(--red); }
+
+  /* Final Screen */
+  .final-screen {
+    text-align: center;
+    padding: 32px 20px;
+    background: var(--surface);
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    margin-top: 16px;
+  }
+
+  .final-screen h2 { font-size: 1.4rem; }
+  .final-screen .final-score { font-size: 3.5rem; font-weight: 900; margin: 12px 0; }
+
+  .btn-primary {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 24px auto 0;
+    padding: 16px;
+    border-radius: 14px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(230, 81, 0, 0.3);
+  }
+
+  /* How to Play */
+  .how-to-play {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .how-to-play h3 { color: var(--accent); margin-bottom: 10px; font-size: 0.95rem; }
+  .how-to-play ol { padding-left: 18px; color: var(--muted); font-size: 0.85rem; line-height: 1.7; }
+  .how-to-play strong { color: var(--text); }
+
+  .loading { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .footer { text-align: center; padding: 20px 0; color: var(--muted); font-size: 0.75rem; }
+  .footer a { color: var(--accent); text-decoration: none; }
+
+  .promo-box {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 16px auto 0;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .promo-box:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .promo-box .promo-title { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+  .promo-box .promo-title span { color: #c9a84c; }
+  .promo-box.purple .promo-title span { color: #6c5ce7; }
+  .promo-box.green .promo-title span { color: #15803d; }
+  .promo-box.blue .promo-title span { color: #2563eb; }
+  .promo-box .promo-sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+  .btn-restart {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 12px auto 0;
+    padding: 12px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-restart:hover {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .all-time-record {
+    text-align: center;
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .all-time-record .record-value {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+
+  .waiting-label {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* Respin Button */
+  .respin-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 2px dashed var(--accent-light);
+    background: transparent;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .respin-btn:hover {
+    background: rgba(230, 81, 0, 0.06);
+    border-color: var(--accent);
+  }
+
+  .respin-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    border-color: var(--border);
+    color: var(--muted);
+  }
+
+  .respin-btn .respin-icon {
+    font-size: 1rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="lang-toggle">
+      <button id="lang-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="lang-hi" onclick="setLang('hi')">HI</button>
+    </div>
+    <h1>WinKohli</h1>
+    <p id="subtitle"></p>
+  </header>
+
+  <div id="app">
+    <div class="loading"><div class="spinner"></div><p>Loading...</p></div>
+  </div>
+
+  <div class="footer" id="footer">
+  </div>
+</div>
+
+<script>
+var currentLang = localStorage.getItem('winkohli-lang') || 'en';
+
+var STRINGS = {
+  en: {
+    subtitle: "Can you score under 80 to build the ultimate IPL 2026 XI?",
+    score: "Score",
+    target: "Target",
+    runs: "Runs",
+    sixes: "Sixes",
+    wickets: "Wickets",
+    economy: "Economy",
+    catches: "Catches",
+    auction: "Auction Price",
+    howToPlay: "How to Play",
+    htp1: "<strong>6 random players</strong> appear one at a time from the player pool",
+    htp2: "For each player, <strong>assign a stat category</strong> - each can only be used once",
+    htp3: "Your score = the player's <strong>IPL-wide ranking</strong> in that stat",
+    htp4: "Lower is better! #1 in runs = just 1 point",
+    htp5: "<strong>60+</strong> = outside the ranked players for that stat (adds 60)",
+    htp6: "Total all 6. <strong>Aim for under 80!</strong>",
+    startGame: "Start Game",
+    playAgain: "Play Again",
+    restart: "Restart",
+    respin: "Watch ad to respin player",
+    respinUsed: "Respin used",
+    totalScore: "Total IPL Ranking Score",
+    newRecord: "New all-time record!",
+    allTimeBest: "All-time best:",
+    bestChoice: "That was the best choice!",
+    bestAvail: "Best available was",
+    legendary: "LEGENDARY",
+    brilliant: "BRILLIANT",
+    greatNow: "now get 40",
+    decentEffort: "DECENT EFFORT",
+    roughDay: "ROUGH DAY",
+    privacy: "Privacy Policy",
+    dataFrom: "Data from",
+    ad: "ADVERTISEMENT",
+    adPlaceholder: "Your rewarded ad here",
+    adUnlock: "Respin unlocks when ad finishes",
+    batter: "Batter",
+    bowler: "Bowler",
+    allRounder: "All-rounder",
+    wkBatter: "WK-Batter",
+  },
+  hi: {
+    subtitle: "क्या आप 80 से कम स्कोर करके आईपीएल 2026 XI बना सकते हैं?",
+    score: "स्कोर",
+    target: "लक्ष्य",
+    runs: "रन्स",
+    sixes: "छक्के",
+    wickets: "विकेट",
+    economy: "इकॉनोमी",
+    catches: "कैच",
+    auction: "नीलामी कीमत",
+    howToPlay: "कैसे खेलें",
+    htp1: "प्लेयर पूल से <strong>6 रैंडम खिलाड़ी</strong> एक-एक करके आएंगे",
+    htp2: "हर खिलाड़ी के लिए <strong>एक कैटेगरी चुनें</strong> - हर कैटेगरी सिर्फ एक बार इस्तेमाल हो सकती है",
+    htp3: "आपका स्कोर = उस कैटेगरी में खिलाड़ी की <strong>IPL रैंकिंग</strong>",
+    htp4: "कम अच्छा है! रन्स में #1 = सिर्फ 1 पॉइंट",
+    htp5: "<strong>60+</strong> = उस कैटेगरी में रैंक से बाहर (60 जुड़ता है)",
+    htp6: "सब जोड़ें। <strong>80 से कम लाएं!</strong>",
+    startGame: "खेल शुरू करें",
+    playAgain: "फिर से खेलें",
+    restart: "दोबारा शुरू करें",
+    respin: "खिलाड़ी बदलने के लिए विज्ञापन देखें",
+    respinUsed: "रीस्पिन इस्तेमाल हो चुका",
+    totalScore: "कुल IPL रैंकिंग स्कोर",
+    newRecord: "नया ऑल-टाइम रिकॉर्ड!",
+    allTimeBest: "सर्वश्रेष्ठ:",
+    bestChoice: "यह सबसे अच्छा चुनाव था!",
+    bestAvail: "सबसे अच्छा विकल्प था",
+    legendary: "लेजेंडरी",
+    brilliant: "शानदार",
+    greatNow: "अब 40 लाओ",
+    decentEffort: "अच्छी कोशिश",
+    roughDay: "मुश्किल दिन",
+    privacy: "गोपनीयता नीति",
+    dataFrom: "डेटा स्रोत",
+    ad: "विज्ञापन",
+    adPlaceholder: "आपका विज्ञापन यहाँ",
+    adUnlock: "विज्ञापन खत्म होने पर रीस्पिन मिलेगा",
+    batter: "बैटर",
+    bowler: "गेंदबाज़",
+    allRounder: "ऑलराउंडर",
+    wkBatter: "विकेटकीपर-बैटर",
+  }
+};
+
+function t(key) { return STRINGS[currentLang][key] || STRINGS.en[key] || key; }
+
+function catLabel(key) { return t(key); }
+
+function posLabel(name) {
+  var pos = POSITIONS[name];
+  if (!pos) return '';
+  var map = { "Batter": "batter", "Bowler": "bowler", "All-rounder": "allRounder", "WK-Batter": "wkBatter" };
+  return t(map[pos] || pos);
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('winkohli-lang', lang);
+  updateChrome();
+  if (currentGame) { renderGame(); } else { showStartScreen(); }
+}
+
+const CATEGORIES = [
+  { key: "runs", icon: "\u{1F3CF}" },
+  { key: "sixes", icon: "\u{1F4A5}" },
+  { key: "wickets", icon: "\u{1F3AF}" },
+  { key: "economy", icon: "\u{1F4C9}" },
+  { key: "catches", icon: "\u{1F91D}" },
+  { key: "auction", icon: "\u{1F4B0}" },
+];
+
+const TEAM_COLORS = {
+  "CSK": "#FFCB05", "DC": "#004C93", "GT": "#1C1C2B", "KKR": "#3A225D",
+  "LSG": "#004B8D", "MI": "#004BA0", "PBKS": "#DD1F2D", "RCB": "#EC1C24",
+  "RR": "#EA1A85", "SRH": "#FF822A",
+};
+
+const POSITIONS = {
+  "A Kamboj":"Bowler","A Nortje":"Bowler","A Raghuvanshi":"Batter","AJ Hosein":"All-rounder",
+  "AK Markram":"Batter","AM Ghazanfar":"Bowler","AM Rahane":"Batter","AR Patel":"All-rounder",
+  "AS Roy":"Bowler","AS Tendulkar":"Bowler","AU Verma":"Batter","Abdul Samad":"Batter",
+  "Abhishek Sharma":"All-rounder","Arshdeep Singh":"Bowler","Ashwani Kumar":"Bowler",
+  "Azmatullah Omarzai":"All-rounder","B Kumar":"Bowler","B Sai Sudharsan":"Batter",
+  "Brijesh Sharma":"Bowler","C Bosch":"All-rounder","C Green":"All-rounder","CPL Connolly":"Batter",
+  "CV Varun":"Bowler","D Brevis":"Batter","D Ferreira":"WK-Batter","D Madushanka":"Bowler",
+  "D Padikkal":"Batter","DA Miller":"Batter","DL Chahar":"Bowler","DS Rathi":"Bowler",
+  "E Malinga":"Bowler","GD Phillips":"WK-Batter","GF Linde":"All-rounder",
+  "Gurjapneet Singh":"Bowler","H Klaasen":"WK-Batter","HH Pandya":"All-rounder",
+  "HS Dubey":"Bowler","Harpreet Brar":"All-rounder","Ishan Kishan":"WK-Batter",
+  "J Overton":"All-rounder","JA Duffy":"Bowler","JC Archer":"Bowler","JG Bethell":"All-rounder",
+  "JJ Bumrah":"Bowler","JO Holder":"All-rounder","JR Hazlewood":"Bowler",
+  "K Nitish Kumar Reddy":"All-rounder","K Rabada":"Bowler","KH Pandya":"All-rounder",
+  "KK Ahmed":"Bowler","Kartik Tyagi":"Bowler","Kuldeep Yadav":"Bowler","L Ngidi":"Bowler",
+  "LS Livingstone":"All-rounder","M Jansen":"Bowler","M Prasidh Krishna":"Bowler",
+  "M Siddharth":"Bowler","M Tiwari":"Bowler","MA Starc":"Bowler","MD Shanaka":"All-rounder",
+  "MJ Santner":"All-rounder","MK Pandey":"Batter","MP Stoinis":"All-rounder",
+  "MR Marsh":"All-rounder","Mohammed Shami":"Bowler","Mohammed Siraj":"Bowler",
+  "Mohsin Khan":"Bowler","Mukesh Choudhary":"Bowler","N Burger":"Bowler","N Pooran":"WK-Batter",
+  "N Rana":"Batter","N Wadhera":"Batter","NT Tilak Varma":"Batter","Naman Dhir":"Batter",
+  "Noor Ahmad":"Bowler","PD Salt":"WK-Batter","PJ Cummins":"Bowler","PP Hinge":"Bowler",
+  "Prince Yadav":"Bowler","R Parag":"Batter","R Powell":"Batter","R Shepherd":"All-rounder",
+  "R Smaran":"Batter","RA Jadeja":"All-rounder","RD Gaikwad":"Batter","RK Singh":"Batter",
+  "RM Patidar":"Batter","RS Sharma":"Bowler","Ramandeep Singh":"All-rounder",
+  "Rashid Khan":"Bowler","Rasikh Salam":"Bowler","Ravi Bishnoi":"Bowler",
+  "S Dube":"All-rounder","SA Yadav":"Batter","SN Khan":"Batter","SN Thakur":"Bowler",
+  "SO Hetmyer":"Batter","SP Narine":"All-rounder","SR Dubey":"Bowler","SS Iyer":"Batter",
+  "Sakib Hussain":"Bowler","Sameer Rizvi":"Batter","Shahbaz Ahmed":"All-rounder",
+  "Shashank Singh":"All-rounder","Shivang Kumar":"Bowler","Shubman Gill":"Batter",
+  "Suryansh Shedge":"All-rounder","Suyash Sharma":"Bowler","T Stubbs":"Batter",
+  "TH David":"Batter","UM Patel":"WK-Batter","V Kohli":"Batter",
+  "Vaibhav Sooryavanshi":"Batter","WG Jacks":"All-rounder","Washington Sundar":"All-rounder",
+  "XC Bartlett":"Bowler","YBK Jaiswal":"Batter","YS Chahal":"Bowler","Yash Raj Punja":"Bowler",
+};
+
+const NUM_ROUNDS = 6;
+
+const gameData = {players: [{"name":"A Kamboj","team":"CSK","rankings":{"runs":"60+","sixes":"60+","wickets":5,"economy":"60+","catches":"60+","auction":30}},{"name":"A Nortje","team":"LSG","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":47,"catches":"60+","auction":41}},{"name":"A Raghuvanshi","team":"KKR","rankings":{"runs":"60+","sixes":51,"wickets":"60+","economy":"60+","catches":"60+","auction":33}},{"name":"AJ Hosein","team":"CSK","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":5,"catches":"60+","auction":42}},{"name":"AK Markram","team":"LSG","rankings":{"runs":16,"sixes":21,"wickets":"60+","economy":"60+","catches":17,"auction":43}},{"name":"AM Ghazanfar","team":"MI","rankings":{"runs":"60+","sixes":"60+","wickets":14,"economy":"60+","catches":"60+","auction":26}},{"name":"AM Rahane","team":"KKR","rankings":{"runs":13,"sixes":38,"wickets":"60+","economy":"60+","catches":20,"auction":48}},{"name":"AR Patel","team":"DC","rankings":{"runs":47,"sixes":45,"wickets":32,"economy":7,"catches":25,"auction":"60+"}},{"name":"AS Roy","team":"KKR","rankings":{"runs":"60+","sixes":"60+","wickets":36,"economy":42,"catches":12,"auction":61}},{"name":"AS Tendulkar","team":"MI","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":26,"catches":"60+","auction":63}},{"name":"AU Verma","team":"SRH","rankings":{"runs":41,"sixes":35,"wickets":"60+","economy":"60+","catches":35,"auction":64}},{"name":"Abdul Samad","team":"LSG","rankings":{"runs":48,"sixes":48,"wickets":"60+","economy":"60+","catches":"60+","auction":27}},{"name":"Abhishek Sharma","team":"SRH","rankings":{"runs":11,"sixes":3,"wickets":"60+","economy":"60+","catches":10,"auction":"60+"}},{"name":"Arshdeep Singh","team":"PBKS","rankings":{"runs":"60+","sixes":"60+","wickets":20,"economy":"60+","catches":"60+","auction":3}},{"name":"Ashwani Kumar","team":"MI","rankings":{"runs":"60+","sixes":"60+","wickets":46,"economy":"60+","catches":"60+","auction":65}},{"name":"Azmatullah Omarzai","team":"PBKS","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":35,"catches":"60+","auction":38}},{"name":"B Kumar","team":"RCB","rankings":{"runs":"60+","sixes":"60+","wickets":2,"economy":4,"catches":"60+","auction":13}},{"name":"B Sai Sudharsan","team":"GT","rankings":{"runs":12,"sixes":43,"wickets":"60+","economy":"60+","catches":"60+","auction":"60+"}},{"name":"Brijesh Sharma","team":"RR","rankings":{"runs":"60+","sixes":"60+","wickets":23,"economy":50,"catches":"60+","auction":66}},{"name":"C Bosch","team":"MI","rankings":{"runs":"60+","sixes":"60+","wickets":28,"economy":45,"catches":40,"auction":"60+"}},{"name":"C Green","team":"KKR","rankings":{"runs":46,"sixes":36,"wickets":44,"economy":"60+","catches":18,"auction":2}},{"name":"CPL Connolly","team":"PBKS","rankings":{"runs":21,"sixes":17,"wickets":"60+","economy":"60+","catches":"60+","auction":34}},{"name":"CV Varun","team":"KKR","rankings":{"runs":"60+","sixes":"60+","wickets":31,"economy":17,"catches":"60+","auction":"60+"}},{"name":"D Brevis","team":"CSK","rankings":{"runs":20,"sixes":2,"wickets":"60+","economy":"60+","catches":4,"auction":"60+"}},{"name":"D Ferreira","team":"RR","rankings":{"runs":26,"sixes":18,"wickets":"60+","economy":"60+","catches":1,"auction":58}},{"name":"D Madushanka","team":"SRH","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":25,"catches":"60+","auction":"60+"}},{"name":"D Padikkal","team":"RCB","rankings":{"runs":4,"sixes":8,"wickets":"60+","economy":"60+","catches":3,"auction":44}},{"name":"DA Miller","team":"DC","rankings":{"runs":38,"sixes":49,"wickets":"60+","economy":"60+","catches":23,"auction":19}},{"name":"DL Chahar","team":"MI","rankings":{"runs":"60+","sixes":"60+","wickets":41,"economy":"60+","catches":"60+","auction":18}},{"name":"DS Rathi","team":"LSG","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":"60+","catches":46,"auction":"60+"}},{"name":"E Malinga","team":"SRH","rankings":{"runs":"60+","sixes":"60+","wickets":6,"economy":34,"catches":"60+","auction":53}},{"name":"GD Phillips","team":"GT","rankings":{"runs":44,"sixes":24,"wickets":"60+","economy":"60+","catches":15,"auction":45}},{"name":"GF Linde","team":"LSG","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":22,"catches":"60+","auction":"60+"}},{"name":"Gurjapneet Singh","team":"CSK","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":31,"catches":32,"auction":40}},{"name":"H Klaasen","team":"SRH","rankings":{"runs":23,"sixes":5,"wickets":"60+","economy":"60+","catches":2,"auction":"60+"}},{"name":"HH Pandya","team":"MI","rankings":{"runs":34,"sixes":20,"wickets":"60+","economy":"60+","catches":"60+","auction":"60+"}},{"name":"HS Dubey","team":"SRH","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":"60+","catches":44,"auction":"60+"}},{"name":"Harpreet Brar","team":"PBKS","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":2,"catches":"60+","auction":49}},{"name":"Ishan Kishan","team":"SRH","rankings":{"runs":42,"sixes":44,"wickets":"60+","economy":"60+","catches":"60+","auction":11}},{"name":"J Overton","team":"CSK","rankings":{"runs":"60+","sixes":"60+","wickets":17,"economy":21,"catches":"60+","auction":50}},{"name":"JA Duffy","team":"RCB","rankings":{"runs":"60+","sixes":"60+","wickets":49,"economy":"60+","catches":"60+","auction":46}},{"name":"JC Archer","team":"RR","rankings":{"runs":"60+","sixes":"60+","wickets":3,"economy":33,"catches":22,"auction":6}},{"name":"JG Bethell","team":"RCB","rankings":{"runs":32,"sixes":34,"wickets":"60+","economy":"60+","catches":"60+","auction":36}},{"name":"JJ Bumrah","team":"MI","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":10,"catches":"60+","auction":"60+"}},{"name":"JO Holder","team":"GT","rankings":{"runs":"60+","sixes":46,"wickets":10,"economy":3,"catches":16,"auction":21}},{"name":"JR Hazlewood","team":"RCB","rankings":{"runs":"60+","sixes":"60+","wickets":16,"economy":40,"catches":19,"auction":7}},{"name":"K Nitish Kumar Reddy","team":"SRH","rankings":{"runs":25,"sixes":19,"wickets":39,"economy":"60+","catches":9,"auction":"60+"}},{"name":"K Rabada","team":"GT","rankings":{"runs":"60+","sixes":"60+","wickets":1,"economy":46,"catches":27,"auction":14}},{"name":"KH Pandya","team":"RCB","rankings":{"runs":"60+","sixes":"60+","wickets":18,"economy":13,"catches":"60+","auction":23}},{"name":"KK Ahmed","team":"CSK","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":15,"catches":"60+","auction":"60+"}},{"name":"Kartik Tyagi","team":"KKR","rankings":{"runs":"60+","sixes":"60+","wickets":9,"economy":48,"catches":49,"auction":67}},{"name":"Kuldeep Yadav","team":"DC","rankings":{"runs":"60+","sixes":"60+","wickets":45,"economy":"60+","catches":"60+","auction":"60+"}},{"name":"L Ngidi","team":"DC","rankings":{"runs":"60+","sixes":"60+","wickets":25,"economy":8,"catches":"60+","auction":55}},{"name":"LS Livingstone","team":"SRH","rankings":{"runs":"60+","sixes":55,"wickets":"60+","economy":"60+","catches":39,"auction":5}},{"name":"M Jansen","team":"PBKS","rankings":{"runs":"60+","sixes":"60+","wickets":48,"economy":"60+","catches":24,"auction":22}},{"name":"M Prasidh Krishna","team":"GT","rankings":{"runs":"60+","sixes":"60+","wickets":13,"economy":"60+","catches":36,"auction":17}},{"name":"M Siddharth","team":"LSG","rankings":{"runs":"60+","sixes":"60+","wickets":47,"economy":44,"catches":"60+","auction":59}},{"name":"M Tiwari","team":"DC","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":16,"catches":"60+","auction":62}},{"name":"MA Starc","team":"DC","rankings":{"runs":"60+","sixes":"60+","wickets":30,"economy":"60+","catches":42,"auction":9}},{"name":"MD Shanaka","team":"RR","rankings":{"runs":49,"sixes":52,"wickets":"60+","economy":"60+","catches":"60+","auction":"60+"}},{"name":"MJ Santner","team":"MI","rankings":{"runs":"60+","sixes":"60+","wickets":40,"economy":23,"catches":"60+","auction":47}},{"name":"MK Pandey","team":"KKR","rankings":{"runs":"60+","sixes":54,"wickets":"60+","economy":"60+","catches":"60+","auction":60}},{"name":"MP Stoinis","team":"PBKS","rankings":{"runs":33,"sixes":26,"wickets":"60+","economy":"60+","catches":"60+","auction":12}},{"name":"MR Marsh","team":"LSG","rankings":{"runs":24,"sixes":32,"wickets":"60+","economy":"60+","catches":50,"auction":31}},{"name":"Mohammed Shami","team":"LSG","rankings":{"runs":"60+","sixes":"60+","wickets":34,"economy":24,"catches":"60+","auction":15}},{"name":"Mohammed Siraj","team":"GT","rankings":{"runs":"60+","sixes":"60+","wickets":7,"economy":27,"catches":"60+","auction":8}},{"name":"Mohsin Khan","team":"LSG","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":6,"catches":"60+","auction":"60+"}},{"name":"Mukesh Choudhary","team":"CSK","rankings":{"runs":"60+","sixes":"60+","wickets":43,"economy":20,"catches":"60+","auction":68}},{"name":"N Burger","team":"RR","rankings":{"runs":"60+","sixes":"60+","wickets":19,"economy":"60+","catches":47,"auction":"60+"}},{"name":"N Pooran","team":"LSG","rankings":{"runs":17,"sixes":10,"wickets":"60+","economy":"60+","catches":38,"auction":"60+"}},{"name":"N Rana","team":"RR","rankings":{"runs":28,"sixes":22,"wickets":"60+","economy":"60+","catches":"60+","auction":28}},{"name":"N Wadhera","team":"PBKS","rankings":{"runs":37,"sixes":28,"wickets":"60+","economy":"60+","catches":"60+","auction":29}},{"name":"NT Tilak Varma","team":"MI","rankings":{"runs":7,"sixes":4,"wickets":"60+","economy":"60+","catches":5,"auction":"60+"}},{"name":"Naman Dhir","team":"MI","rankings":{"runs":19,"sixes":13,"wickets":"60+","economy":"60+","catches":13,"auction":24}},{"name":"Noor Ahmad","team":"CSK","rankings":{"runs":"60+","sixes":"60+","wickets":24,"economy":11,"catches":"60+","auction":16}},{"name":"PD Salt","team":"RCB","rankings":{"runs":40,"sixes":40,"wickets":"60+","economy":"60+","catches":28,"auction":10}},{"name":"PJ Cummins","team":"SRH","rankings":{"runs":"60+","sixes":"60+","wickets":42,"economy":41,"catches":"60+","auction":"60+"}},{"name":"PP Hinge","team":"SRH","rankings":{"runs":"60+","sixes":"60+","wickets":21,"economy":"60+","catches":"60+","auction":69}},{"name":"Prince Yadav","team":"LSG","rankings":{"runs":"60+","sixes":"60+","wickets":11,"economy":19,"catches":"60+","auction":70}},{"name":"R Parag","team":"RR","rankings":{"runs":18,"sixes":16,"wickets":"60+","economy":39,"catches":"60+","auction":"60+"}},{"name":"R Powell","team":"KKR","rankings":{"runs":43,"sixes":39,"wickets":"60+","economy":"60+","catches":30,"auction":51}},{"name":"R Shepherd","team":"RCB","rankings":{"runs":"60+","sixes":"60+","wickets":22,"economy":"60+","catches":"60+","auction":52}},{"name":"R Smaran","team":"SRH","rankings":{"runs":27,"sixes":29,"wickets":"60+","economy":"60+","catches":41,"auction":"60+"}},{"name":"RA Jadeja","team":"RR","rankings":{"runs":50,"sixes":50,"wickets":33,"economy":12,"catches":"60+","auction":"60+"}},{"name":"RD Gaikwad","team":"CSK","rankings":{"runs":9,"sixes":30,"wickets":"60+","economy":"60+","catches":37,"auction":"60+"}},{"name":"RK Singh","team":"KKR","rankings":{"runs":14,"sixes":25,"wickets":"60+","economy":"60+","catches":8,"auction":"60+"}},{"name":"RM Patidar","team":"RCB","rankings":{"runs":15,"sixes":41,"wickets":"60+","economy":"60+","catches":11,"auction":"60+"}},{"name":"RS Sharma","team":"MI","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":14,"catches":"60+","auction":"60+"}},{"name":"Ramandeep Singh","team":"KKR","rankings":{"runs":"60+","sixes":53,"wickets":"60+","economy":"60+","catches":43,"auction":"60+"}},{"name":"Rashid Khan","team":"GT","rankings":{"runs":"60+","sixes":"60+","wickets":4,"economy":28,"catches":"60+","auction":"60+"}},{"name":"Rasikh Salam","team":"RCB","rankings":{"runs":"60+","sixes":"60+","wickets":8,"economy":38,"catches":"60+","auction":"60+"}},{"name":"Ravi Bishnoi","team":"RR","rankings":{"runs":"60+","sixes":"60+","wickets":29,"economy":49,"catches":34,"auction":20}},{"name":"S Dube","team":"CSK","rankings":{"runs":30,"sixes":31,"wickets":"60+","economy":"60+","catches":48,"auction":"60+"}},{"name":"SA Yadav","team":"MI","rankings":{"runs":8,"sixes":6,"wickets":"60+","economy":"60+","catches":"60+","auction":"60+"}},{"name":"SN Khan","team":"CSK","rankings":{"runs":29,"sixes":27,"wickets":"60+","economy":"60+","catches":45,"auction":"60+"}},{"name":"SN Thakur","team":"MI","rankings":{"runs":"60+","sixes":"60+","wickets":27,"economy":"60+","catches":"60+","auction":"60+"}},{"name":"SO Hetmyer","team":"RR","rankings":{"runs":22,"sixes":15,"wickets":"60+","economy":"60+","catches":33,"auction":"60+"}},{"name":"SP Narine","team":"KKR","rankings":{"runs":31,"sixes":23,"wickets":12,"economy":1,"catches":"60+","auction":"60+"}},{"name":"SR Dubey","team":"KKR","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":9,"catches":"60+","auction":"60+"}},{"name":"SS Iyer","team":"PBKS","rankings":{"runs":6,"sixes":11,"wickets":"60+","economy":"60+","catches":21,"auction":1}},{"name":"Sakib Hussain","team":"SRH","rankings":{"runs":"60+","sixes":"60+","wickets":15,"economy":37,"catches":"60+","auction":71}},{"name":"Sameer Rizvi","team":"DC","rankings":{"runs":36,"sixes":37,"wickets":"60+","economy":"60+","catches":"60+","auction":56}},{"name":"Shahbaz Ahmed","team":"LSG","rankings":{"runs":"60+","sixes":"60+","wickets":50,"economy":"60+","catches":"60+","auction":39}},{"name":"Shashank Singh","team":"PBKS","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":18,"catches":"60+","auction":"60+"}},{"name":"Shivang Kumar","team":"SRH","rankings":{"runs":"60+","sixes":"60+","wickets":37,"economy":43,"catches":"60+","auction":72}},{"name":"Shubman Gill","team":"GT","rankings":{"runs":2,"sixes":12,"wickets":"60+","economy":"60+","catches":6,"auction":"60+"}},{"name":"Suryansh Shedge","team":"PBKS","rankings":{"runs":45,"sixes":47,"wickets":"60+","economy":"60+","catches":"60+","auction":73}},{"name":"Suyash Sharma","team":"RCB","rankings":{"runs":"60+","sixes":"60+","wickets":38,"economy":30,"catches":"60+","auction":37}},{"name":"T Stubbs","team":"DC","rankings":{"runs":35,"sixes":9,"wickets":"60+","economy":"60+","catches":26,"auction":"60+"}},{"name":"TH David","team":"RCB","rankings":{"runs":5,"sixes":7,"wickets":"60+","economy":"60+","catches":"60+","auction":35}},{"name":"UM Patel","team":"CSK","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":"60+","catches":29,"auction":"60+"}},{"name":"V Kohli","team":"RCB","rankings":{"runs":3,"sixes":14,"wickets":"60+","economy":"60+","catches":14,"auction":"60+"}},{"name":"Vaibhav Sooryavanshi","team":"RR","rankings":{"runs":1,"sixes":1,"wickets":"60+","economy":"60+","catches":"60+","auction":54}},{"name":"WG Jacks","team":"MI","rankings":{"runs":39,"sixes":33,"wickets":"60+","economy":"60+","catches":"60+","auction":25}},{"name":"Washington Sundar","team":"GT","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":29,"catches":31,"auction":32}},{"name":"XC Bartlett","team":"PBKS","rankings":{"runs":"60+","sixes":"60+","wickets":"60+","economy":"60+","catches":7,"auction":57}},{"name":"YBK Jaiswal","team":"RR","rankings":{"runs":10,"sixes":42,"wickets":"60+","economy":"60+","catches":"60+","auction":"60+"}},{"name":"YS Chahal","team":"PBKS","rankings":{"runs":"60+","sixes":"60+","wickets":26,"economy":36,"catches":"60+","auction":4}},{"name":"Yash Raj Punja","team":"RR","rankings":{"runs":"60+","sixes":"60+","wickets":35,"economy":32,"catches":"60+","auction":74}}], playerCount: 119, season: "IPL 2026"};
+
+let currentGame = null;
+
+function getAllTimeRecord() {
+  const stored = localStorage.getItem('winkohli-record');
+  return stored ? parseInt(stored, 10) : null;
+}
+
+function updateAllTimeRecord(score) {
+  const current = getAllTimeRecord();
+  if (current === null || score < current) {
+    localStorage.setItem('winkohli-record', score);
+    return true;
+  }
+  return false;
+}
+
+function restartGame() {
+  startGame();
+}
+
+// --- Rewarded Ad for Respin ---
+let rewardedAdReady = false;
+
+function showRewardedAd() {
+  return new Promise((resolve) => {
+    const overlay = document.createElement('div');
+    overlay.id = 'ad-overlay';
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;color:#fff;font-family:inherit';
+    overlay.innerHTML =
+      '<div style="font-size:0.8rem;color:#aaa;margin-bottom:12px">' + t('ad') + '</div>' +
+      '<div style="width:300px;height:250px;background:#222;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#555;font-size:0.9rem;margin-bottom:20px">' +
+        t('adPlaceholder') +
+      '</div>' +
+      '<div id="ad-countdown" style="font-size:1.2rem;font-weight:700">5</div>' +
+      '<div style="font-size:0.75rem;color:#888;margin-top:6px">' + t('adUnlock') + '</div>';
+    document.body.appendChild(overlay);
+
+    var seconds = 5;
+    var countdownEl = overlay.querySelector('#ad-countdown');
+    var timer = setInterval(function() {
+      seconds--;
+      countdownEl.textContent = seconds;
+      if (seconds <= 0) {
+        clearInterval(timer);
+        overlay.remove();
+        resolve(true);
+      }
+    }, 1000);
+  });
+}
+
+function pickRandom(arr, n) {
+  var pool = arr.slice();
+  var out = [];
+  while (out.length < n && pool.length) {
+    out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  }
+  return out;
+}
+
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function scoreClass(s) {
+  if (typeof s === "string") return "bad";
+  return s <= 5 ? "good" : s <= 20 ? "ok" : "bad";
+}
+
+function scoreNum(s) { return typeof s === "number" ? s : 60; }
+
+function teamBadge(team, size) {
+  var bg = TEAM_COLORS[team] || "#888";
+  var abbr = team;
+  var sz = size || 56;
+  var fs = sz < 30 ? 0.55 : 0.85;
+  var br = sz < 30 ? 6 : 14;
+  var textColor = (team === "CSK") ? "#1a1a2e" : "#fff";
+  return '<div style="width:' + sz + 'px;height:' + sz + 'px;border-radius:' + br + 'px;background:' + bg + ';display:flex;align-items:center;justify-content:center;font-weight:800;font-size:' + fs + 'rem;color:' + textColor + ';letter-spacing:0.5px;box-shadow:0 2px 6px rgba(0,0,0,0.15);flex-shrink:0">' + abbr + '</div>';
+}
+
+function bestAvailable(player, usedKeys) {
+  var best = null;
+  var bestScore = Infinity;
+  for (var i = 0; i < CATEGORIES.length; i++) {
+    var cat = CATEGORIES[i];
+    if (usedKeys.has(cat.key)) continue;
+    var rank = player.rankings[cat.key];
+    var num = scoreNum(rank);
+    if (num < bestScore) {
+      bestScore = num;
+      best = { cat: cat, rank: rank, num: num };
+    }
+  }
+  return best;
+}
+
+function startGame() {
+  var players = pickRandom(gameData.players, NUM_ROUNDS);
+  currentGame = {
+    players: players,
+    categories: shuffle(CATEGORIES.slice()),
+    assignments: [],
+    scores: [],
+    feedback: null,
+    currentRound: 0,
+    finished: false,
+    spinning: true,
+    respinUsed: false,
+  };
+  renderGame();
+  doSpinReveal();
+}
+
+function doSpinReveal() {
+  var g = currentGame;
+  var card = document.getElementById("player-card");
+  var nameEl = document.getElementById("spin-name");
+  var metaEl = document.getElementById("spin-meta");
+  var badgeEl = document.getElementById("spin-badge");
+  if (!card || !nameEl) return;
+
+  card.classList.add("spinning");
+  var allPlayers = gameData.players;
+  var tick = 0;
+  var totalTicks = 18;
+  var baseDelay = 40;
+
+  function spinTick() {
+    if (tick >= totalTicks) {
+      card.classList.remove("spinning");
+      card.classList.add("revealing");
+      var real = g.players[g.currentRound];
+      nameEl.textContent = real.name;
+      metaEl.textContent = real.team + ' - ' + posLabel(real.name);
+      badgeEl.innerHTML = teamBadge(real.team, 56);
+      g.spinning = false;
+      renderCategoryGrid();
+      setTimeout(function() { card.classList.remove("revealing"); }, 500);
+      if (typeof twemoji !== "undefined") twemoji.parse(document.body);
+      return;
+    }
+    var rp = allPlayers[Math.floor(Math.random() * allPlayers.length)];
+    nameEl.textContent = rp.name;
+    metaEl.textContent = rp.team + ' - ' + posLabel(rp.name);
+    badgeEl.innerHTML = teamBadge(rp.team, 56);
+    tick++;
+    var delay = baseDelay + (tick > totalTicks - 5 ? (tick - (totalTicks - 5)) * 60 : 0);
+    setTimeout(spinTick, delay);
+  }
+  spinTick();
+}
+
+function assignCategory(catKey) {
+  var g = currentGame;
+  if (g.spinning || g.finished) return;
+  if (g.assignments.some(function(a) { return a.key === catKey; })) return;
+
+  var player = g.players[g.currentRound];
+  var cat = CATEGORIES.find(function(c) { return c.key === catKey; });
+  var rank = player.rankings[catKey];
+  var score = scoreNum(rank);
+
+  var usedBefore = new Set(g.assignments.map(function(a) { return a.key; }));
+  var optimal = bestAvailable(player, usedBefore);
+
+  g.assignments.push(cat);
+  g.scores.push({ rank: rank, score: score, playerName: player.name, team: player.team });
+
+  g.feedback = {
+    playerName: player.name,
+    chosen: cat,
+    chosenRank: rank,
+    chosenScore: score,
+    optimal: optimal,
+  };
+
+  g.currentRound++;
+  if (g.currentRound >= NUM_ROUNDS) {
+    g.finished = true;
+  }
+
+  renderGame();
+
+  if (!g.finished) {
+    g.spinning = true;
+    setTimeout(doSpinReveal, 800);
+  }
+}
+
+async function respin() {
+  var g = currentGame;
+  if (!g || g.spinning || g.finished || g.respinUsed) return;
+
+  var adWatched = await showRewardedAd();
+  if (!adWatched) return;
+
+  g.respinUsed = true;
+
+  var usedNames = new Set(g.players.map(function(p) { return p.name; }));
+  var available = gameData.players.filter(function(p) { return !usedNames.has(p.name); });
+  if (available.length === 0) return;
+
+  var newPlayer = available[Math.floor(Math.random() * available.length)];
+  g.players[g.currentRound] = newPlayer;
+  g.feedback = null;
+  g.spinning = true;
+  renderGame();
+  doSpinReveal();
+}
+
+function renderGame() {
+  var g = currentGame;
+  var total = g.scores.reduce(function(s, v) { return s + v.score; }, 0);
+  var usedKeys = new Set(g.assignments.map(function(a) { return a.key; }));
+
+  var html = '';
+
+  // Score bar
+  html += '<div class="score-bar">' +
+    '<div class="score-section">' +
+      '<div class="score-label">' + t('score') + '</div>' +
+      '<div class="score-value ' + (total < 40 ? 'good' : total < 80 ? 'ok' : 'bad') + '">' + total + '</div>' +
+    '</div>' +
+    '<div class="progress-dots">';
+  for (var i = 0; i < g.players.length; i++) {
+    html += '<div class="dot' + (i < g.currentRound ? ' done' : '') + (i === g.currentRound && !g.finished ? ' active' : '') + '"></div>';
+  }
+  html += '</div>' +
+    '<div class="score-section">' +
+      '<div class="score-label">' + t('target') + '</div>' +
+      '<div class="score-value" style="color:var(--accent)">&lt;80</div>' +
+    '</div>' +
+  '</div>';
+
+  // Feedback bar
+  if (g.feedback) {
+    var fb = g.feedback;
+    var chose = catLabel(fb.chosen.key) + ': <span class="fb-score ' + scoreClass(fb.chosenRank) + '">#' + fb.chosenRank + '</span>';
+    var optLine = '';
+    if (fb.optimal && fb.optimal.cat.key !== fb.chosen.key && fb.optimal.num < fb.chosenScore) {
+      optLine = t('bestAvail') + ' ' + catLabel(fb.optimal.cat.key) + ' - #' + fb.optimal.rank;
+    } else if (fb.optimal && fb.optimal.cat.key === fb.chosen.key) {
+      optLine = t('bestChoice');
+    }
+    html += '<div class="feedback-bar">' +
+      '<div class="fb-choice">' + fb.playerName + ': ' + chose + '</div>' +
+      (optLine ? '<div class="fb-optimal">' + optLine + '</div>' : '') +
+    '</div>';
+  }
+
+  // Player card (if not finished)
+  if (!g.finished) {
+    var p = g.players[g.currentRound];
+    html += '<div class="player-card-wrapper">' +
+      '<div class="player-card" id="player-card">' +
+        '<div id="spin-badge">' + teamBadge(p.team, 56) + '</div>' +
+        '<div class="player-name" id="spin-name">' + (g.spinning ? '???' : p.name) + '</div>' +
+        '<div class="player-meta" id="spin-meta">' + (g.spinning ? '' : p.team + ' - ' + posLabel(p.name)) + '</div>' +
+      '</div>' +
+    '</div>';
+
+    // Category grid
+    html += '<div id="cat-grid" class="category-grid" style="' + (g.spinning ? 'opacity:0.4;pointer-events:none' : '') + '">';
+    for (var ci = 0; ci < g.categories.length; ci++) {
+      var cat = g.categories[ci];
+      var used = usedKeys.has(cat.key);
+      html += '<button class="cat-btn" ' + (used ? 'disabled' : '') + ' onclick="assignCategory(\'' + cat.key + '\')">' +
+        '<span class="cat-icon">' + cat.icon + '</span> ' + catLabel(cat.key) +
+      '</button>';
+    }
+    html += '</div>';
+
+    // Respin button
+    if (!g.respinUsed) {
+      html += '<button class="respin-btn" onclick="respin()" ' + (g.spinning ? 'disabled' : '') + '>' +
+        '<span class="respin-icon">\u{1F504}</span> ' + t('respin') +
+      '</button>';
+    } else {
+      html += '<div style="text-align:center;font-size:0.75rem;color:var(--muted);margin-top:8px">' + t('respinUsed') + '</div>';
+    }
+
+    html += '<button class="btn-restart" onclick="restartGame()">' + t('restart') + '</button>';
+  }
+
+  // Results history
+  if (g.scores.length > 0) {
+    html += '<div class="results-history">';
+    for (var ri = 0; ri < g.scores.length; ri++) {
+      var s = g.scores[ri];
+      var rcat = g.assignments[ri];
+      html += '<div class="result-row">' +
+        '<div class="rr-left">' +
+          teamBadge(s.team, 24) +
+          '<div>' +
+            '<div class="rr-name">' + s.playerName + '</div>' +
+            '<div class="rr-cat">' + catLabel(rcat.key) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rr-score ' + scoreClass(s.rank) + '">#' + s.rank + '</div>' +
+      '</div>';
+    }
+    html += '</div>';
+  }
+
+  var promoHtml = '<a href="https://14-0.com" target="_blank" class="promo-box blue">' +
+    '<div class="promo-title">Try <span>14-0</span></div>' +
+  '</a>';
+
+  if (!g.finished && g.scores.length > 0) {
+    html += promoHtml;
+  }
+
+  // Final screen
+  if (g.finished) {
+    var verdict, vColor;
+    if (total <= 15) { verdict = t('legendary'); vColor = "var(--gold)"; }
+    else if (total <= 40) { verdict = t('brilliant'); vColor = "var(--green)"; }
+    else if (total <= 60) { verdict = 'GREAT<br><span style="font-size:0.55em;font-weight:400;text-transform:lowercase">' + t('greatNow') + '</span>'; vColor = "var(--green)"; }
+    else if (total <= 80) { verdict = 'GREAT<br><span style="font-size:0.55em;font-weight:400;text-transform:lowercase">' + t('greatNow') + '</span>'; vColor = "var(--accent)"; }
+    else if (total <= 150) { verdict = t('decentEffort'); vColor = "var(--orange)"; }
+    else { verdict = t('roughDay'); vColor = "var(--red)"; }
+
+    var isNewRecord = updateAllTimeRecord(total);
+    var record = getAllTimeRecord();
+
+    html += '<div class="final-screen">' +
+      '<h2 style="color:' + vColor + '">' + verdict + '</h2>' +
+      '<div class="final-score" style="color:' + vColor + '">' + total + '</div>' +
+      '<p style="color:var(--muted);font-size:0.85rem">' + t('totalScore') + '</p>' +
+      (isNewRecord ? '<p style="color:var(--gold);font-weight:700;margin-top:8px">' + t('newRecord') + '</p>' : '') +
+      '<div class="all-time-record">' + t('allTimeBest') + ' <span class="record-value">' + record + '</span></div>' +
+      '<button class="btn-primary" onclick="startGame()">' + t('playAgain') + '</button>' +
+    '</div>';
+    html += promoHtml;
+  }
+
+  document.getElementById("app").innerHTML = html;
+  if (typeof twemoji !== "undefined") twemoji.parse(document.body);
+}
+
+function renderCategoryGrid() {
+  var grid = document.getElementById("cat-grid");
+  if (grid) {
+    grid.style.opacity = "1";
+    grid.style.pointerEvents = "auto";
+  }
+}
+
+function showStartScreen() {
+  document.getElementById("app").innerHTML =
+    '<div class="how-to-play">' +
+      '<h3>' + t('howToPlay') + '</h3>' +
+      '<ol>' +
+        '<li>' + t('htp1') + '</li>' +
+        '<li>' + t('htp2') + '</li>' +
+        '<li>' + t('htp3') + '</li>' +
+        '<li>' + t('htp4') + '</li>' +
+        '<li>' + t('htp5') + '</li>' +
+        '<li>' + t('htp6') + '</li>' +
+      '</ol>' +
+    '</div>' +
+    '<button class="btn-primary" onclick="startGame()">' + t('startGame') + '</button>' +
+    '<p style="text-align:center;color:var(--muted);margin-top:10px;font-size:0.8rem">' +
+      gameData.playerCount + ' players - ' + gameData.season +
+    '</p>' +
+    '<div style="text-align:center;margin-top:24px;font-size:0.65rem"><a href="privacy.html" style="color:var(--muted);text-decoration:none">' + t('privacy') + '</a></div>';
+  if (typeof twemoji !== "undefined") twemoji.parse(document.body);
+}
+
+function updateChrome() {
+  document.getElementById('subtitle').textContent = t('subtitle');
+  document.getElementById('lang-en').className = currentLang === 'en' ? 'active' : '';
+  document.getElementById('lang-hi').className = currentLang === 'hi' ? 'active' : '';
+  document.getElementById('footer').innerHTML = t('dataFrom') + ' <a href="https://www.iplt20.com" target="_blank">iplt20.com</a> - IPL 2026 Season';
+}
+updateChrome();
+showStartScreen();
+</script>
+</body>
+</html>
