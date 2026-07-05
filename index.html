@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WinKohli</title>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2870749477688098" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@nicolo-ribaudo/twemoji@14.1.0/dist/twemoji.min.js" crossorigin="anonymous"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -343,6 +342,10 @@
   .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
+  .top-nav { text-align: center; padding: 10px 16px; background: var(--accent); }
+  .top-nav a { color: #fff; text-decoration: none; font-size: 0.8rem; font-weight: 600; }
+  .top-nav a:hover { text-decoration: underline; }
+
   .footer { text-align: center; padding: 20px 0; color: var(--muted); font-size: 0.75rem; }
   .footer a { color: var(--accent); text-decoration: none; }
 
@@ -449,6 +452,7 @@
 </style>
 </head>
 <body>
+<div class="top-nav"><a href="how-to-play.html">How to Play</a></div>
 <div class="container">
   <header>
     <div class="lang-toggle">
@@ -514,46 +518,46 @@ var STRINGS = {
     wkBatter: "WK-Batter",
   },
   hi: {
-    subtitle: "क्या आप 80 से कम स्कोर करके आईपीएल 2026 XI बना सकते हैं?",
-    score: "स्कोर",
-    target: "लक्ष्य",
-    runs: "रन्स",
-    sixes: "छक्के",
-    wickets: "विकेट",
-    economy: "इकॉनोमी",
-    catches: "कैच",
-    auction: "नीलामी कीमत",
-    howToPlay: "कैसे खेलें",
-    htp1: "प्लेयर पूल से <strong>6 रैंडम खिलाड़ी</strong> एक-एक करके आएंगे",
-    htp2: "हर खिलाड़ी के लिए <strong>एक कैटेगरी चुनें</strong> - हर कैटेगरी सिर्फ एक बार इस्तेमाल हो सकती है",
-    htp3: "आपका स्कोर = उस कैटेगरी में खिलाड़ी की <strong>IPL रैंकिंग</strong>",
-    htp4: "कम अच्छा है! रन्स में #1 = सिर्फ 1 पॉइंट",
-    htp5: "<strong>60+</strong> = उस कैटेगरी में रैंक से बाहर (60 जुड़ता है)",
-    htp6: "सब जोड़ें। <strong>80 से कम लाएं!</strong>",
-    startGame: "खेल शुरू करें",
-    playAgain: "फिर से खेलें",
-    restart: "दोबारा शुरू करें",
-    respin: "खिलाड़ी बदलने के लिए विज्ञापन देखें",
-    respinUsed: "रीस्पिन इस्तेमाल हो चुका",
-    totalScore: "कुल IPL रैंकिंग स्कोर",
-    newRecord: "नया ऑल-टाइम रिकॉर्ड!",
-    allTimeBest: "सर्वश्रेष्ठ:",
-    bestChoice: "यह सबसे अच्छा चुनाव था!",
-    bestAvail: "सबसे अच्छा विकल्प था",
-    legendary: "लेजेंडरी",
-    brilliant: "शानदार",
-    greatNow: "अब 40 लाओ",
-    decentEffort: "अच्छी कोशिश",
-    roughDay: "मुश्किल दिन",
-    privacy: "गोपनीयता नीति",
-    dataFrom: "डेटा स्रोत",
-    ad: "विज्ञापन",
-    adPlaceholder: "आपका विज्ञापन यहाँ",
-    adUnlock: "विज्ञापन खत्म होने पर रीस्पिन मिलेगा",
-    batter: "बैटर",
-    bowler: "गेंदबाज़",
-    allRounder: "ऑलराउंडर",
-    wkBatter: "विकेटकीपर-बैटर",
+    subtitle: "‡§ï‡•ç‡§Ø‡§æ ‡§Ü‡§™ 80 ‡§∏‡•á ‡§ï‡§Æ ‡§∏‡•ç‡§ï‡•ã‡§∞ ‡§ï‡§∞‡§ï‡•á ‡§Ü‡§à‡§™‡•Ä‡§è‡§≤ 2026 XI ‡§¨‡§®‡§æ ‡§∏‡§ï‡§§‡•á ‡§π‡•à‡§Ç?",
+    score: "‡§∏‡•ç‡§ï‡•ã‡§∞",
+    target: "‡§≤‡§ï‡•ç‡§∑‡•ç‡§Ø",
+    runs: "‡§∞‡§®‡•ç‡§∏",
+    sixes: "‡§õ‡§ï‡•ç‡§ï‡•á",
+    wickets: "‡§µ‡§ø‡§ï‡•á‡§ü",
+    economy: "‡§á‡§ï‡•â‡§®‡•ã‡§Æ‡•Ä",
+    catches: "‡§ï‡•à‡§ö",
+    auction: "‡§®‡•Ä‡§≤‡§æ‡§Æ‡•Ä ‡§ï‡•Ä‡§Æ‡§§",
+    howToPlay: "‡§ï‡•à‡§∏‡•á ‡§ñ‡•á‡§≤‡•á‡§Ç",
+    htp1: "‡§™‡•ç‡§≤‡•á‡§Ø‡§∞ ‡§™‡•Ç‡§≤ ‡§∏‡•á <strong>6 ‡§∞‡•à‡§Ç‡§°‡§Æ ‡§ñ‡§ø‡§≤‡§æ‡§°‡§º‡•Ä</strong> ‡§è‡§ï-‡§è‡§ï ‡§ï‡§∞‡§ï‡•á ‡§Ü‡§è‡§Ç‡§ó‡•á",
+    htp2: "‡§π‡§∞ ‡§ñ‡§ø‡§≤‡§æ‡§°‡§º‡•Ä ‡§ï‡•á ‡§≤‡§ø‡§è <strong>‡§è‡§ï ‡§ï‡•à‡§ü‡•á‡§ó‡§∞‡•Ä ‡§ö‡•Å‡§®‡•á‡§Ç</strong> - ‡§π‡§∞ ‡§ï‡•à‡§ü‡•á‡§ó‡§∞‡•Ä ‡§∏‡§ø‡§∞‡•ç‡§´ ‡§è‡§ï ‡§¨‡§æ‡§∞ ‡§á‡§∏‡•ç‡§§‡•á‡§Æ‡§æ‡§≤ ‡§π‡•ã ‡§∏‡§ï‡§§‡•Ä ‡§π‡•à",
+    htp3: "‡§Ü‡§™‡§ï‡§æ ‡§∏‡•ç‡§ï‡•ã‡§∞ = ‡§â‡§∏ ‡§ï‡•à‡§ü‡•á‡§ó‡§∞‡•Ä ‡§Æ‡•á‡§Ç ‡§ñ‡§ø‡§≤‡§æ‡§°‡§º‡•Ä ‡§ï‡•Ä <strong>IPL ‡§∞‡•à‡§Ç‡§ï‡§ø‡§Ç‡§ó</strong>",
+    htp4: "‡§ï‡§Æ ‡§Ö‡§ö‡•ç‡§õ‡§æ ‡§π‡•à! ‡§∞‡§®‡•ç‡§∏ ‡§Æ‡•á‡§Ç #1 = ‡§∏‡§ø‡§∞‡•ç‡§´ 1 ‡§™‡•â‡§á‡§Ç‡§ü",
+    htp5: "<strong>60+</strong> = ‡§â‡§∏ ‡§ï‡•à‡§ü‡•á‡§ó‡§∞‡•Ä ‡§Æ‡•á‡§Ç ‡§∞‡•à‡§Ç‡§ï ‡§∏‡•á ‡§¨‡§æ‡§π‡§∞ (60 ‡§ú‡•Å‡§°‡§º‡§§‡§æ ‡§π‡•à)",
+    htp6: "‡§∏‡§¨ ‡§ú‡•ã‡§°‡§º‡•á‡§Ç‡•§ <strong>80 ‡§∏‡•á ‡§ï‡§Æ ‡§≤‡§æ‡§è‡§Ç!</strong>",
+    startGame: "‡§ñ‡•á‡§≤ ‡§∂‡•Å‡§∞‡•Ç ‡§ï‡§∞‡•á‡§Ç",
+    playAgain: "‡§´‡§ø‡§∞ ‡§∏‡•á ‡§ñ‡•á‡§≤‡•á‡§Ç",
+    restart: "‡§¶‡•ã‡§¨‡§æ‡§∞‡§æ ‡§∂‡•Å‡§∞‡•Ç ‡§ï‡§∞‡•á‡§Ç",
+    respin: "‡§ñ‡§ø‡§≤‡§æ‡§°‡§º‡•Ä ‡§¨‡§¶‡§≤‡§®‡•á ‡§ï‡•á ‡§≤‡§ø‡§è ‡§µ‡§ø‡§ú‡•ç‡§û‡§æ‡§™‡§® ‡§¶‡•á‡§ñ‡•á‡§Ç",
+    respinUsed: "‡§∞‡•Ä‡§∏‡•ç‡§™‡§ø‡§® ‡§á‡§∏‡•ç‡§§‡•á‡§Æ‡§æ‡§≤ ‡§π‡•ã ‡§ö‡•Å‡§ï‡§æ",
+    totalScore: "‡§ï‡•Å‡§≤ IPL ‡§∞‡•à‡§Ç‡§ï‡§ø‡§Ç‡§ó ‡§∏‡•ç‡§ï‡•ã‡§∞",
+    newRecord: "‡§®‡§Ø‡§æ ‡§ë‡§≤-‡§ü‡§æ‡§á‡§Æ ‡§∞‡§ø‡§ï‡•â‡§∞‡•ç‡§°!",
+    allTimeBest: "‡§∏‡§∞‡•ç‡§µ‡§∂‡•ç‡§∞‡•á‡§∑‡•ç‡§†:",
+    bestChoice: "‡§Ø‡§π ‡§∏‡§¨‡§∏‡•á ‡§Ö‡§ö‡•ç‡§õ‡§æ ‡§ö‡•Å‡§®‡§æ‡§µ ‡§•‡§æ!",
+    bestAvail: "‡§∏‡§¨‡§∏‡•á ‡§Ö‡§ö‡•ç‡§õ‡§æ ‡§µ‡§ø‡§ï‡§≤‡•ç‡§™ ‡§•‡§æ",
+    legendary: "‡§≤‡•á‡§ú‡•á‡§Ç‡§°‡§∞‡•Ä",
+    brilliant: "‡§∂‡§æ‡§®‡§¶‡§æ‡§∞",
+    greatNow: "‡§Ö‡§¨ 40 ‡§≤‡§æ‡§ì",
+    decentEffort: "‡§Ö‡§ö‡•ç‡§õ‡•Ä ‡§ï‡•ã‡§∂‡§ø‡§∂",
+    roughDay: "‡§Æ‡•Å‡§∂‡•ç‡§ï‡§ø‡§≤ ‡§¶‡§ø‡§®",
+    privacy: "‡§ó‡•ã‡§™‡§®‡•Ä‡§Ø‡§§‡§æ ‡§®‡•Ä‡§§‡§ø",
+    dataFrom: "‡§°‡•á‡§ü‡§æ ‡§∏‡•ç‡§∞‡•ã‡§§",
+    ad: "‡§µ‡§ø‡§ú‡•ç‡§û‡§æ‡§™‡§®",
+    adPlaceholder: "‡§Ü‡§™‡§ï‡§æ ‡§µ‡§ø‡§ú‡•ç‡§û‡§æ‡§™‡§® ‡§Ø‡§π‡§æ‡§Å",
+    adUnlock: "‡§µ‡§ø‡§ú‡•ç‡§û‡§æ‡§™‡§® ‡§ñ‡§§‡•ç‡§Æ ‡§π‡•ã‡§®‡•á ‡§™‡§∞ ‡§∞‡•Ä‡§∏‡•ç‡§™‡§ø‡§® ‡§Æ‡§ø‡§≤‡•á‡§ó‡§æ",
+    batter: "‡§¨‡•à‡§ü‡§∞",
+    bowler: "‡§ó‡•á‡§Ç‡§¶‡§¨‡§æ‡§ú‡§º",
+    allRounder: "‡§ë‡§≤‡§∞‡§æ‡§â‡§Ç‡§°‡§∞",
+    wkBatter: "‡§µ‡§ø‡§ï‡•á‡§ü‡§ï‡•Ä‡§™‡§∞-‡§¨‡•à‡§ü‡§∞",
   }
 };
 
@@ -986,24 +990,12 @@ function renderCategoryGrid() {
 }
 
 function showStartScreen() {
-  document.getElementById("app").innerHTML =
-    '<div class="how-to-play">' +
-      '<h3>' + t('howToPlay') + '</h3>' +
-      '<ol>' +
-        '<li>' + t('htp1') + '</li>' +
-        '<li>' + t('htp2') + '</li>' +
-        '<li>' + t('htp3') + '</li>' +
-        '<li>' + t('htp4') + '</li>' +
-        '<li>' + t('htp5') + '</li>' +
-        '<li>' + t('htp6') + '</li>' +
-      '</ol>' +
-    '</div>' +
-    '<button class="btn-primary" onclick="startGame()">' + t('startGame') + '</button>' +
-    '<p style="text-align:center;color:var(--muted);margin-top:10px;font-size:0.8rem">' +
-      gameData.playerCount + ' players - ' + gameData.season +
-    '</p>' +
-    '<div style="text-align:center;margin-top:24px;font-size:0.65rem"><a href="privacy.html" style="color:var(--muted);text-decoration:none">' + t('privacy') + '</a></div>';
-  if (typeof twemoji !== "undefined") twemoji.parse(document.body);
+  startGame();
+  var adScript = document.createElement('script');
+  adScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2870749477688098';
+  adScript.async = true;
+  adScript.crossOrigin = 'anonymous';
+  document.head.appendChild(adScript);
 }
 
 function updateChrome() {
